@@ -47,11 +47,13 @@ if(strlen($arResult["OK_MESSAGE"]) > 0):?>
 		</div>
 		<? else: ?>
 		<div class="mf-name">
-			<textarea name="<?=$field['CODE']?>" rows="10" placeholder="<?=$field['NAME']?><?=($field['IS_REQUIRED'] == "Y") ? "*" : ""?>"><?=$arResult[$field['CODE']]?></textarea>
+			<textarea name="<?=$field['CODE']?>" rows="4" placeholder="<?=$field['NAME']?><?=($field['IS_REQUIRED'] == "Y") ? "*" : ""?>"><?=$arResult[$field['CODE']]?></textarea>
 		</div>
 		<? endif; ?>
 
 	<? endforeach; ?>
+
+	<?php include $_SERVER['DOCUMENT_ROOT'] . SITE_TEMPLATE_PATH . '/include/form_captcha.php'; ?>
 
 	<div class="mf-name" id="callback-consent-wrap">
 		<div>

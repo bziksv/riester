@@ -16,7 +16,11 @@ if(!defined("B_PROLOG_INCLUDED")||B_PROLOG_INCLUDED!==true)die();
 $hashParams = $arParams;
 unset($hashParams['ROI_VISIT']);
 $arResult["PARAMS_HASH"] = md5(serialize($hashParams).$this->GetTemplateName());
-$arParams["USE_CAPTCHA"] = $arParams["USE_CAPTCHA"];
+global $USER;
+$arParams["USE_CAPTCHA"] = (($arParams["USE_CAPTCHA"] ?? "N") === "Y") ? "Y" : "N";
+$useCaptcha = ($arParams["USE_CAPTCHA"] === "Y") && !(is_object($USER) && $USER->IsAuthorized());
+$arResult["USE_CAPTCHA"] = $useCaptcha ? "Y" : "N";
+$arResult["CAPTCHA_CODE"] = $useCaptcha ? $APPLICATION->CaptchaGetCode() : "";
 
 $arParams["EVENT_NAME"] = trim($arParams["EVENT_NAME"]);
 if($arParams["EVENT_NAME"] == '')
@@ -63,6 +67,14 @@ if($_SERVER["REQUEST_METHOD"] == "POST" && $_POST["submit"] <> '')
 
 		if($consentField !== '' && empty($_POST[$consentField]))
 			$arResult["ERROR_MESSAGE"][] = 'Необходимо дать согласие на обработку персональных данных';
+
+		if($useCaptcha)
+		{
+			$captchaWord = trim((string)($_POST["captcha_word"] ?? ""));
+			$captchaSid = trim((string)($_POST["captcha_sid"] ?? ""));
+			if($captchaWord === "" || $captchaSid === "" || !$APPLICATION->CaptchaCheckCode($captchaWord, $captchaSid))
+				$arResult["ERROR_MESSAGE"][] = 'Неверный код с картинки';
+		}
 
 		if(empty($arResult["ERROR_MESSAGE"])){
 			$el = new CIBlockElement;
@@ -141,6 +153,8 @@ if($_SERVER["REQUEST_METHOD"] == "POST" && $_POST["submit"] <> '')
 		foreach($arPropertyField as $field){
 			$arResult[$field['CODE']] = trim(strip_tags($_POST[$field['CODE']]));
 		}
+		if($useCaptcha)
+			$arResult["CAPTCHA_CODE"] = $APPLICATION->CaptchaGetCode();
 	}
 	else
 		$arResult["ERROR_MESSAGE"] = array(GetMessage("MF_SESS_EXP"));

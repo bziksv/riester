@@ -54,11 +54,13 @@ if(strlen($arResult["OK_MESSAGE"]) > 0):?>
 					<span class="mf-req">*</span>
 				<?endif?>
 			</div>
-			<textarea name="<?=$field['CODE']?>" rows="10"><?=$arResult[$field['CODE']]?></textarea>
+			<textarea name="<?=$field['CODE']?>" rows="4"><?=$arResult[$field['CODE']]?></textarea>
 		</div>
 		<? endif; ?>
 
 	<? endforeach; ?>
+
+	<?php include $_SERVER['DOCUMENT_ROOT'] . SITE_TEMPLATE_PATH . '/include/form_captcha.php'; ?>
 
 	<div class="mf-name" id="feedback-consent-wrap">
 		<div>

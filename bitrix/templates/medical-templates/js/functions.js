@@ -71,6 +71,37 @@ function hideCallbackStatus() {
     $('#callback-status').hide().empty();
 }
 
+function normalizeCaptchaInput(value) {
+    return String(value || '').replace(/\D+/g, '').slice(0, 5);
+}
+
+$(document).on('input', 'input[name="captcha_word"]', function () {
+    var cleaned = normalizeCaptchaInput(this.value);
+    if (this.value !== cleaned) {
+        this.value = cleaned;
+    }
+});
+
+function validateFormCaptcha(formEl, onError) {
+    var $form = $(formEl);
+    var $input = $form.find('[name="captcha_word"]');
+    var value;
+    if (!$input.length) {
+        return true;
+    }
+    value = normalizeCaptchaInput($input.val());
+    $input.val(value);
+    if (/^\d{5}$/.test(value)) {
+        return true;
+    }
+    if (typeof onError === 'function') {
+        onError(value ? 'Введите 5 цифр с картинки' : 'Введите код с картинки');
+    } else if (typeof alertify !== 'undefined') {
+        alertify.error(value ? 'Введите 5 цифр с картинки' : 'Введите код с картинки');
+    }
+    return false;
+}
+
 function validateCallbackRequiredFields(formEl) {
     var $form = $(formEl);
     var fields = [
@@ -133,11 +164,8 @@ function handleCallbackAjaxResponse(html) {
     ensureCallbackPopupOpen();
 
     if ($('#callback .mf-ok-text').length) {
-        var okText = $.trim($('#callback .mf-ok-text').text()) || 'Спасибо, ваше сообщение принято.';
-        showCallbackStatus('success', okText);
-        if (typeof alertify !== 'undefined') {
-            alertify.success(okText);
-        }
+        // Текст успеха уже в .mf-ok-text шаблона — дублирующий #callback-status не нужен.
+        hideCallbackStatus();
         return;
     }
 
@@ -197,6 +225,14 @@ $(document).on('submit', '#callback form', function(e) {
     if (!validateCallbackRequiredFields(form)) {
         return false;
     }
+    if (!validateFormCaptcha(form, function(message) {
+        showCallbackStatus('error', message);
+        if (typeof alertify !== 'undefined') {
+            alertify.error(message);
+        }
+    })) {
+        return false;
+    }
     if (!validateConsentForm(form, '#callback-consent', '#callback-consent-wrap')) {
         showCallbackStatus('error', 'Необходимо дать согласие на обработку персональных данных');
         var consentWrap = document.getElementById('callback-consent-wrap');
@@ -227,6 +263,9 @@ $(document).on('submit', '.mfeedback form', function(e) {
     var form = this;
     var $form = $(form);
     ensureBitrixSessid($form);
+    if (!validateFormCaptcha(form)) {
+        return false;
+    }
     if (!validateConsentForm(form, '#feedback-consent', '#feedback-consent-wrap')) {
         return false;
     }

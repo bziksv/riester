@@ -70,7 +70,7 @@ $APPLICATION->SetTitle("Страница не найдена");?>
 					1 => "PHONE",
 					2 => "QUERY",
 				),
-				"USE_CAPTCHA" => "N",
+				"USE_CAPTCHA" => "Y",
 			),
 				false
 			);?>
