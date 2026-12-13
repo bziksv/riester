@@ -1286,13 +1286,15 @@ span.bx-authform-starrequired{
 .oftal-order-captcha-row{
     display: flex;
     align-items: center;
-    gap: 10px;
 }
 .bx-captcha-row .bx-captcha,
 .oftal-order-captcha-row img{
     margin: 0;
     flex: 0 0 auto;
     display: block;
+    width: 200px;
+    height: 48px;
+    box-sizing: border-box;
     border: 1px solid #CCD5DB;
     background: #fff;
 }
@@ -1300,14 +1302,14 @@ span.bx-authform-starrequired{
 .oftal-order-captcha-row .form-control{
     flex: 1 1 auto;
     min-width: 0;
+    margin-left: 10px;
 }
-.oftal-order-captcha-row img{
-    width: 200px;
-    height: 48px;
-}
+.bx-captcha-row .bx-authform-input-container input[type="text"],
 .oftal-order-captcha-row .form-control{
     height: 48px;
     box-sizing: border-box;
+    padding-top: 0;
+    padding-bottom: 0;
 }
 .bx-authform-link-container,
 .bx-authform-description-container{

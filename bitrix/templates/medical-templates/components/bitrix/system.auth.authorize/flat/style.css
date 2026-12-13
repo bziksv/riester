@@ -83,7 +83,6 @@ span.bx-authform-starrequired{
 .bx-captcha-row{
 	display: flex;
 	align-items: center;
-	gap: 10px;
 }
 .bx-captcha-row .bx-captcha{
 	margin: 0;
@@ -91,16 +90,22 @@ span.bx-authform-starrequired{
 }
 .bx-captcha-row .bx-captcha img{
 	display: block;
+	width: 200px;
+	height: 48px;
+	box-sizing: border-box;
 	border: 1px solid #CCD5DB;
 	background: #fff;
 }
 .bx-captcha-row .bx-authform-input-container{
 	flex: 1 1 auto;
 	min-width: 0;
+	margin-left: 10px;
 }
 .bx-captcha-row .bx-authform-input-container input[type="text"]{
 	height: 48px;
 	box-sizing: border-box;
+	padding-top: 0;
+	padding-bottom: 0;
 }
 
 .bx-authform-description-container{

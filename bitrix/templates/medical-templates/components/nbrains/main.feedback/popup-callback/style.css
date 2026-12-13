@@ -101,13 +101,13 @@
 .mf-captcha-row{
     display: flex;
     align-items: center;
-    gap: 10px;
 }
 .mf-captcha img{
     display: block;
     flex: 0 0 auto;
     width: 200px;
     height: 48px;
+    box-sizing: border-box;
     border: 1px solid #E5E5E5;
     background: #fff;
 }
@@ -118,5 +118,8 @@
     width: auto;
     height: 48px;
     box-sizing: border-box;
+    margin-left: 10px;
+    padding-top: 0;
+    padding-bottom: 0;
 }
 
